@@ -3,101 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CERMAM SHOP | Checkout</title>
+<meta name="theme-color" content="#54218a">
+<title>Cermam Shop | Loja</title>
 <style>
-:root{--ink:#171717;--muted:#777;--line:#e8e8e8;--accent:#fe2c55;--bg:#f6f6f6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 Arial,Helvetica,sans-serif;color:var(--ink)}
-header{background:#fff;border-bottom:1px solid var(--line);padding:16px 20px;position:sticky;top:0;z-index:2}
-.head{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between}
-.brand{font-weight:900;font-size:22px;letter-spacing:-.8px}.brand span{color:var(--accent)}
-.secure{font-size:12px;color:#666;display:flex;gap:6px;align-items:center}
-main{max-width:980px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:18px}
-.card{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}
-h2{font-size:17px;margin:0 0 16px}h2 small{font-size:12px;color:var(--muted);font-weight:normal}
-label{display:block;font-size:12px;color:#555;margin:0 0 6px}
-input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:white;color:#222;outline:none}
-input:focus,select:focus{border-color:var(--accent)}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wide{grid-column:1/-1}
-.pay-option{display:flex;align-items:center;gap:10px;border:1px solid #e3e3e3;padding:13px;border-radius:9px;margin:9px 0;cursor:pointer}
-.pay-option:has(input:checked){border-color:var(--accent);background:#fff7f9}
-.pay-option input{width:auto;accent-color:var(--accent)}.pay-option b{font-size:14px}.pay-option span{margin-left:auto;font-size:12px;color:#666}
-.product{display:flex;gap:12px;align-items:center}.product-img{width:76px;height:76px;border-radius:9px;background:linear-gradient(135deg,#eee,#d8d8d8);display:grid;place-items:center;font-size:26px;color:#888}
-.product-name{font-weight:bold}.product-sub{font-size:12px;color:#777;margin-top:4px}
-.row{display:flex;justify-content:space-between;gap:12px;margin:11px 0;color:#555}.row strong{color:#222}
-.total{border-top:1px solid var(--line);padding-top:14px;font-size:18px;font-weight:bold}
-button{width:100%;border:0;border-radius:9px;background:var(--accent);color:white;font-weight:bold;font-size:16px;padding:15px;cursor:pointer;margin-top:12px}
-button:hover{filter:brightness(.96)}.note{text-align:center;color:#777;font-size:11px;margin:12px 0 0}
-.tag{font-size:11px;background:#f2f2f2;padding:4px 7px;border-radius:5px;color:#555}
-#message{display:none;margin-top:12px;padding:12px;border-radius:8px;background:#fff2f5;color:#a4002b;font-size:13px}
-footer{text-align:center;color:#888;font-size:12px;padding:20px}
-@media(max-width:720px){main{grid-template-columns:1fr;margin:14px auto}.fields{grid-template-columns:1fr}.wide{grid-column:auto}.card{padding:16px}.summary{order:-1}}
+*{box-sizing:border-box} :root{--ink:#241b30;--purple:#60269c;--deep:#45206d;--light:#f5f0fa;--muted:#675e70;--line:#e8e0ef;--white:#fff}
+body{margin:0;background:#faf8fc;color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #a76af4;outline-offset:3px}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.notice{background:var(--deep);color:white;text-align:center;font-size:12px;padding:7px 12px;letter-spacing:.04em}.header{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}.nav{min-height:74px;display:flex;align-items:center;gap:24px}.brand{display:flex;align-items:center;gap:9px;color:var(--deep);font-size:24px;font-weight:850;letter-spacing:-1.2px;white-space:nowrap}.brand svg{width:39px;height:39px}.brand small{font-size:12px;letter-spacing:.12em;font-weight:750}.search{flex:1;display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#faf8fc;border-radius:12px;padding:0 13px;max-width:500px;margin-left:auto}.search svg,.cart-button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}.search input{width:100%;border:0;background:transparent;padding:11px 0;min-width:0;color:var(--ink)}.cart-button,.primary{border:0;background:var(--purple);color:white;border-radius:12px;font-weight:700;padding:12px 18px;display:inline-flex;align-items:center;justify-content:center;gap:9px}.cart-button:hover,.primary:hover{background:var(--deep)}.count{background:#fff;color:var(--purple);border-radius:100px;min-width:23px;height:23px;display:grid;place-items:center;font-size:12px}.hero{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;border-radius:24px;background:linear-gradient(115deg,#eee3fa,#f8f1ff 65%,#e5d1f5);min-height:330px}.hero-copy{padding:36px 0 36px 42px;position:relative;z-index:1}.eyebrow{font-size:12px;font-weight:800;color:var(--purple);letter-spacing:.13em;text-transform:uppercase}.hero h1{font-size:clamp(32px,4.5vw,58px);line-height:1.05;letter-spacing:-.055em;margin:12px 0 15px;color:var(--deep)}.hero p{color:#574762;max-width:440px;margin:0 0 22px}.hero-art{width:100%;height:auto;display:block}.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 38px}.benefit{border:1px solid var(--line);border-radius:14px;background:white;display:flex;align-items:center;gap:12px;padding:14px}.benefit b{display:block;font-size:14px}.benefit span{display:block;font-size:12px;color:var(--muted)}.benefit i{font-style:normal;background:var(--light);color:var(--purple);font-size:20px;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex-shrink:0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}.section-head h2{font-size:clamp(26px,3vw,38px);letter-spacing:-.045em;margin:0}.section-head p{margin:3px 0 0;color:var(--muted);font-size:14px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.filter{border:1px solid var(--line);background:white;color:var(--muted);border-radius:100px;padding:8px 15px;font-size:14px;font-weight:650}.filter[aria-pressed=true]{background:var(--purple);color:white;border-color:var(--purple)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{background:white;border:1px solid var(--line);border-radius:19px;overflow:hidden;display:flex;flex-direction:column}.art{display:block;width:100%;height:auto}.card-body{padding:18px;display:flex;flex:1;flex-direction:column;gap:7px}.category{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--purple);font-weight:800}.card h3{margin:0;font-size:20px;letter-spacing:-.035em}.card p{font-size:14px;color:var(--muted);margin:0 0 10px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}.price{font-size:20px;font-weight:800;color:var(--deep);white-space:nowrap}.add{border:1px solid #d8c4ed;background:var(--light);color:var(--deep);padding:9px 12px;border-radius:10px;font-weight:750;font-size:14px}.add:hover{background:#e8d8f7}.empty{padding:24px;background:white;border:1px solid var(--line);border-radius:15px;color:var(--muted)}footer{margin-top:44px;padding:22px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}dialog{border:1px solid var(--line);border-radius:20px;padding:22px;width:min(480px,calc(100% - 28px));max-height:85vh;color:var(--ink);box-shadow:0 20px 80px #29123935}dialog::backdrop{background:#21132e80}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.dialog-head h2{margin:0;font-size:25px;letter-spacing:-.04em}.close{border:0;background:var(--light);color:var(--deep);border-radius:9px;width:36px;height:36px;font-size:23px}.cart-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}.qty{display:flex;align-items:center;gap:9px}.qty button{border:1px solid var(--line);background:white;color:var(--deep);border-radius:8px;width:30px;height:30px}.total{display:flex;justify-content:space-between;font-size:19px;font-weight:800;margin:18px 0}.full{width:100%}.hint{font-size:13px;color:var(--muted)}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--deep);color:white;border-radius:12px;padding:10px 18px;z-index:5;box-shadow:0 5px 20px #25143a30}.toast[hidden],[hidden]{display:none!important}
+@media(max-width:720px){.wrap{width:calc(100% - 28px)}.nav{gap:10px;flex-wrap:wrap;padding:10px 0}.brand{font-size:20px}.brand svg{width:32px;height:32px}.search{order:3;flex-basis:100%;max-width:none}.cart-button{margin-left:auto;padding:9px 11px}.cart-label{display:none}.hero{grid-template-columns:1fr;margin-top:15px}.hero-copy{padding:24px 24px 0}.hero-art{max-height:240px}.benefits{grid-template-columns:1fr;gap:7px;margin-bottom:24px}.benefit{padding:9px 12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card-body{padding:11px}.card h3{font-size:17px}.card-bottom{align-items:start;flex-direction:column}.price{font-size:17px}.add{width:100%}}@media(max-width:360px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="head"><div class="brand">CERMAM <span>SHOP</span></div><div class="secure">🔒 Ambiente de checkout</div></div></header>
-<main>
-<section>
-  <div class="card">
-    <h2>📍 Endereço de entrega</h2>
-    <div class="fields">
-      <div class="wide"><label for="name">Nome completo</label><input id="name" placeholder="Seu nome completo" autocomplete="name" required></div>
-      <div><label for="cpf">CPF</label><input id="cpf" placeholder="000.000.000-00" inputmode="numeric" required></div>
-      <div><label for="phone">Celular</label><input id="phone" placeholder="(00) 00000-0000" inputmode="tel" required></div>
-      <div class="wide"><label for="cep">CEP</label><input id="cep" placeholder="00000-000" inputmode="numeric" required></div>
-      <div class="wide"><label for="address">Rua / Avenida</label><input id="address" placeholder="Nome da rua" autocomplete="street-address" required></div>
-      <div><label for="number">Número</label><input id="number" placeholder="Nº" required></div>
-      <div><label for="complement">Complemento (opcional)</label><input id="complement" placeholder="Apto, bloco..."></div>
-      <div><label for="city">Cidade</label><input id="city" placeholder="Sua cidade" required></div>
-      <div><label for="state">Estado</label><select id="state" required><option value="">Selecione</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select></div>
-    </div>
-  </div>
-  <div class="card">
-    <h2>🚚 Entrega</h2>
-    <label class="pay-option"><input type="radio" name="shipping" checked><b>Entrega padrão</b><span>Prazo a confirmar</span></label>
-    <p class="note" style="text-align:left">O prazo e o valor do frete precisam ser configurados conforme sua operação logística.</p>
-  </div>
-  <div class="card">
-    <h2>💳 Forma de pagamento</h2>
-    <label class="pay-option"><input type="radio" name="payment" value="PIX" checked><b>PIX</b><span>Pagamento instantâneo</span></label>
-    <label class="pay-option"><input type="radio" name="payment" value="Cartão de crédito"><b>Cartão de crédito</b><span>Parcelamento a configurar</span></label>
-    <label class="pay-option"><input type="radio" name="payment" value="Boleto"><b>Boleto bancário</b><span>Compensação bancária</span></label>
-    <div id="message"></div>
-  </div>
-</section>
-<aside class="summary">
-  <div class="card">
-    <h2>Resumo do pedido</h2>
-    <div class="product"><div class="product-img">🛍️</div><div><div class="product-name" id="productName">Seu produto</div><div class="product-sub">Quantidade: 1 · <span class="tag">Editar produto</span></div></div></div>
-    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-    <div class="row"><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
-    <div class="row"><span>Frete</span><strong id="shipping">A calcular</strong></div>
-    <div class="row total"><span>Total</span><strong id="total">R$ 0,00</strong></div>
-    <button id="orderBtn">Fazer pedido</button>
-    <p class="note">🔐 Seus dados devem ser tratados com segurança.</p>
-  </div>
-  <div class="card" style="font-size:12px;color:#777">Checkout demonstrativo da CERMAM SHOP. Para receber pagamentos reais, conecte um gateway de pagamento e configure frete, produto e políticas da loja.</div>
-</aside>
-</main>
-<footer>© CERMAM SHOP · Atendimento e políticas da loja devem ser adicionados pelo responsável.</footer>
+<div class="notice">CERMAM SHOP · Loja demonstrativa</div>
+<header class="header"><div class="wrap nav">
+<a class="brand" href="#inicio" aria-label="Cermam Shop, início"><svg viewBox="35 20 185 200" aria-hidden="true"><path fill="#7939C6" d="M45 82 105 28 185 28 211 54 130 54 81 100 81 140 130 184 200 184 174 210 105 210 45 155Z"/><path fill="#A76AF4" d="M104 107 143 71 195 71 173 94 151 94 130 115 130 137 155 158 190 158 168 177 143 177 104 141Z"/></svg><span>Cermam <small>SHOP</small></span></a>
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Buscar produtos" aria-label="Buscar produtos"></label>
+<button class="cart-button" id="openCart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span class="cart-label">Carrinho</span><span class="count" id="count">0</span></button>
+</div></header>
+<main class="wrap" id="inicio">
+<section class="hero"><div class="hero-copy"><div class="eyebrow">Coleção para a casa</div><h1>Peças para o dia a dia.</h1><p>Explore a coleção de mesa e decoração da Cermam Shop. Escolha suas peças e monte seu carrinho.</p><a class="primary" href="#catalogo">Explorar produtos ↓</a></div>
+<svg class="hero-art" viewBox="0 0 520 350" role="img" aria-label="Ilustração de vasos e tigela de cerâmica">
+<defs><linearGradient id="vase" x1="0" x2="1" y1="0" y2=".2"><stop stop-color="#7443a4"/><stop offset=".27" stop-color="#a471d3"/><stop offset=".58" stop-color="#c69beb"/><stop offset="1" stop-color="#7743a0"/></linearGradient><linearGradient id="bowl" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="#f4d5bc"/><stop offset=".5" stop-color="#d69b82"/><stop offset="1" stop-color="#a86559"/></linearGradient><radialGradient id="shadow"><stop stop-color="#4d2863" stop-opacity=".32"/><stop offset="1" stop-color="#4d2863" stop-opacity="0"/></radialGradient><pattern id="ribs" width="9" height="10" patternUnits="userSpaceOnUse"><path d="M2 0v10" stroke="#fff" stroke-opacity=".23" stroke-width="2"/><path d="M6 0v10" stroke="#583078" stroke-opacity=".18"/></pattern></defs>
+<path d="M60 278Q135 39 348 30T520 137V350H60Z" fill="#fff" opacity=".24"/><path d="M0 282Q230 260 520 281V350H0Z" fill="#cfafe5" opacity=".65"/><ellipse cx="275" cy="302" rx="225" ry="34" fill="url(#shadow)"/>
+<path id="vaseShape" d="M214 73 Q222 104 192 137 Q163 168 163 218 Q162 273 199 292 Q238 306 278 292 Q308 274 308 223 Q307 171 278 138 Q252 107 260 73Z" fill="url(#vase)"/><use href="#vaseShape" fill="url(#ribs)" opacity=".55"/><ellipse cx="237" cy="73" rx="23" ry="7" fill="#d1acee"/><ellipse cx="237" cy="73" rx="16" ry="4" fill="#704493"/>
+<path d="M240 72Q224 36 202 17M244 71Q263 30 282 13M235 67Q228 35 238 9" fill="none" stroke="#725083" stroke-width="3"/><g fill="#9d75b6"><ellipse cx="202" cy="18" rx="14" ry="5" transform="rotate(32 202 18)"/><ellipse cx="216" cy="33" rx="14" ry="5" transform="rotate(28 216 33)"/><ellipse cx="280" cy="16" rx="15" ry="6" transform="rotate(-40 280 16)"/><ellipse cx="263" cy="36" rx="13" ry="5" transform="rotate(-39 263 36)"/><ellipse cx="237" cy="13" rx="6" ry="14" transform="rotate(12 237 13)"/></g>
+<path d="M268 227Q275 286 322 297 Q377 313 416 283 Q441 263 450 227Z" fill="url(#bowl)"/><ellipse cx="359" cy="227" rx="91" ry="22" fill="#f1cbb4"/><ellipse cx="359" cy="225" rx="80" ry="15" fill="#bd8574"/><path d="M292 244Q359 262 427 244M298 254Q359 270 420 254M306 265Q359 279 411 264" fill="none" stroke="#f4d2bd" stroke-opacity=".5" stroke-width="2"/>
+</svg></section>
+<div class="benefits"><div class="benefit"><i>✦</i><div><b>Catálogo de exemplo</b><span>Explore a coleção</span></div></div><div class="benefit"><i>▣</i><div><b>Carrinho interativo</b><span>Escolha quantidades</span></div></div><div class="benefit"><i>✓</i><div><b>Checkout demonstrativo</b><span>Sem cobrança real</span></div></div></div>
+<section id="catalogo"><div class="section-head"><div><h2>Produtos</h2><p>Peças ilustrativas com preços de demonstração.</p></div></div><div class="filters" id="filters" aria-label="Filtrar categoria"></div><div class="grid" id="grid"></div><p class="empty" id="noResults" hidden>Nenhum produto encontrado. Tente outra busca ou categoria.</p></section>
+</main><footer><div class="wrap">© Cermam Shop · Site demonstrativo. Configure seus produtos, preços e pagamentos antes de vender.</div></footer>
+<dialog id="cartDialog"><div class="dialog-head"><h2>Seu carrinho</h2><button class="close" data-close="cartDialog" aria-label="Fechar">×</button></div><div id="cartItems"></div><div class="total"><span>Subtotal</span><span id="subtotal">R$ 0,00</span></div><button class="primary full" id="checkoutBtn">Continuar</button><p class="hint">Frete e pagamentos reais ainda não estão configurados.</p></dialog>
+<dialog id="checkoutDialog"><div class="dialog-head"><h2>Resumo do pedido</h2><button class="close" data-close="checkoutDialog" aria-label="Fechar">×</button></div><div id="orderSummary"></div><p class="hint">Esta é uma demonstração. Nenhum dado pessoal será solicitado e nenhuma cobrança será feita.</p><button class="primary full" id="finish">Concluir demonstração</button><p id="done" hidden role="status">Demonstração concluída. Nenhum pedido real foi enviado.</p></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
 <script>
-/* Personalize aqui: nome do produto e preço em reais */
-const PRODUCT_NAME = "Seu produto";
-const PRODUCT_PRICE = 0.00;
-const SHIPPING_PRICE = 0.00; // informe frete real ou integre cálculo de frete
-document.getElementById("productName").textContent = PRODUCT_NAME;
-const money = n => n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-document.getElementById("subtotal").textContent = money(PRODUCT_PRICE);
-document.getElementById("shipping").textContent = SHIPPING_PRICE ? money(SHIPPING_PRICE) : "A calcular";
-document.getElementById("total").textContent = money(PRODUCT_PRICE + SHIPPING_PRICE);
-document.getElementById("orderBtn").addEventListener("click",()=>{
-  const required = ["name","cpf","phone","cep","address","number","city","state"];
-  const missing = required.some(id => !document.getElementById(id).value.trim());
-  const msg = document.getElementById("message");
-  msg.style.display="block";
-  if(missing){msg.textContent="Preencha os campos obrigatórios do endereço para continuar.";return;}
-  const payment = document.querySelector('input[name="payment"]:checked').value;
-  msg.textContent="Demonstração: pedido preparado com pagamento por "+payment+". Nenhuma cobrança foi realizada. Configure um gateway para processar pagamentos reais.";
-});
+// Edite esta lista para personalizar os produtos e os preços.
+const products=[{id:1,name:'Caneca Aurora',category:'Mesa',price:39.90,kind:'mug',color:'#a678d2',dark:'#60358d',bg:'#eee2f8',desc:'Caneca ilustrativa para café e chá.'},{id:2,name:'Tigela Terra',category:'Mesa',price:54.90,kind:'bowl',color:'#d69a80',dark:'#965a49',bg:'#f6e5d9',desc:'Tigela ilustrativa para servir à mesa.'},{id:3,name:'Vaso Brisa',category:'Decoração',price:89.90,kind:'vase',color:'#b18cda',dark:'#6e439b',bg:'#e9def5',desc:'Vaso ilustrativo para decorar ambientes.'}];
+const $=id=>document.getElementById(id), money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});let category='Todos',cart={};
+try{const saved=JSON.parse(localStorage.getItem('cermam-cart')||'{}');for(const p of products){const n=Number(saved[p.id]);if(Number.isInteger(n)&&n>0)cart[p.id]=Math.min(n,99)}}catch{}
+function save(){try{localStorage.setItem('cermam-cart',JSON.stringify(cart))}catch{}}
+function artwork(p){const id='art'+p.id;const shapes={mug:`<path d="M204 75C270 62 279 146 221 154L211 135C249 126 251 89 209 95Z" fill="url(#${id}g)"/><path d="M71 76L80 163Q85 193 144 196Q205 193 215 163L222 76Z" fill="url(#${id}g)"/><ellipse cx="146" cy="76" rx="76" ry="16" fill="${p.color}"/><ellipse cx="146" cy="75" rx="65" ry="11" fill="${p.dark}"/>`,bowl:`<path d="M48 102Q61 182 145 193Q229 182 242 102Z" fill="url(#${id}g)"/><ellipse cx="145" cy="102" rx="97" ry="23" fill="${p.color}"/><ellipse cx="145" cy="100" rx="85" ry="16" fill="${p.dark}"/><path d="M70 135Q145 161 221 134M81 151Q145 172 208 150" fill="none" stroke="white" opacity=".25" stroke-width="2"/>`,vase:`<path d="M123 47Q129 70 105 92Q77 123 88 161Q97 194 145 198Q193 194 202 161Q213 123 185 92Q161 70 167 47Z" fill="url(#${id}g)"/><ellipse cx="145" cy="47" rx="22" ry="7" fill="${p.color}"/><ellipse cx="145" cy="47" rx="16" ry="4" fill="${p.dark}"/>`};return `<svg class="art" viewBox="0 0 290 225" role="img" aria-label="Ilustração de ${p.name}"><defs><linearGradient id="${id}g"><stop stop-color="${p.dark}"/><stop offset=".3" stop-color="${p.color}"/><stop offset=".56" stop-color="${p.color}"/><stop offset="1" stop-color="${p.dark}"/></linearGradient><radialGradient id="${id}s"><stop stop-color="${p.dark}" stop-opacity=".3"/><stop offset="1" stop-color="${p.dark}" stop-opacity="0"/></radialGradient></defs><rect width="290" height="225" fill="${p.bg}"/><circle cx="222" cy="31" r="100" fill="white" opacity=".23"/><path d="M0 178Q145 163 290 178V225H0Z" fill="${p.color}" opacity=".18"/><ellipse cx="146" cy="197" rx="108" ry="16" fill="url(#${id}s)"/>${shapes[p.kind]}</svg>`}
+function render(){const cats=['Todos',...new Set(products.map(p=>p.category))];$('filters').innerHTML=cats.map(c=>`<button class="filter" aria-pressed="${c===category}" data-category="${c}">${c}</button>`).join('');const q=$('search').value.trim().toLocaleLowerCase('pt-BR');const list=products.filter(p=>(category==='Todos'||p.category===category)&&`${p.name} ${p.category}`.toLocaleLowerCase('pt-BR').includes(q));$('grid').innerHTML=list.map(p=>`<article class="card">${artwork(p)}<div class="card-body"><div class="category">${p.category}</div><h3>${p.name}</h3><p>${p.desc}</p><div class="card-bottom"><span class="price">${money(p.price)}</span><button class="add" data-add="${p.id}">Adicionar +</button></div></div></article>`).join('');$('noResults').hidden=!!list.length;updateCount()}
+function updateCount(){$('count').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function total(){return products.reduce((a,p)=>a+p.price*(cart[p.id]||0),0)}
+function cartView(){const items=products.filter(p=>cart[p.id]);$('cartItems').innerHTML=items.length?items.map(p=>`<div class="cart-row"><div><b>${p.name}</b><div class="hint">${money(p.price*cart[p.id])}</div></div><div class="qty"><button data-qty="${p.id}" data-delta="-1" aria-label="Diminuir ${p.name}">−</button><span>${cart[p.id]}</span><button data-qty="${p.id}" data-delta="1" aria-label="Aumentar ${p.name}">+</button></div></div>`).join(''):'<p class="hint">Seu carrinho está vazio.</p>';$('subtotal').textContent=money(total());$('checkoutBtn').disabled=!items.length;$('checkoutBtn').style.opacity=items.length?'1':'.5';updateCount();save()}
+let timer;function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2200)}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b){category=b.dataset.category;render()}});$('search').addEventListener('input',render);
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const id=b.dataset.add;cart[id]=Math.min(99,(cart[id]||0)+1);save();updateCount();toast('Produto adicionado ao carrinho')});
+$('openCart').onclick=()=>{cartView();$('cartDialog').showModal()};$('cartItems').addEventListener('click',e=>{const b=e.target.closest('[data-qty]');if(!b)return;const id=b.dataset.qty;cart[id]=Math.min(99,(cart[id]||0)+Number(b.dataset.delta));if(cart[id]<=0)delete cart[id];cartView()});
+$('checkoutBtn').onclick=()=>{if(!total())return;$('orderSummary').innerHTML=products.filter(p=>cart[p.id]).map(p=>`<div class="cart-row"><span>${cart[p.id]} × ${p.name}</span><b>${money(p.price*cart[p.id])}</b></div>`).join('')+`<div class="total"><span>Subtotal</span><span>${money(total())}</span></div>`;$('done').hidden=true;$('finish').hidden=false;$('cartDialog').close();$('checkoutDialog').showModal()};
+$('finish').onclick=()=>{$('done').hidden=false;$('finish').hidden=true};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());render();
 </script>
 </body>
 </html>
