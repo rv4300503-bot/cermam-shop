@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CERMAM SHOP | Checkout</title>
+<style>
+:root{--ink:#171717;--muted:#777;--line:#e8e8e8;--accent:#fe2c55;--bg:#f6f6f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 Arial,Helvetica,sans-serif;color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:16px 20px;position:sticky;top:0;z-index:2}
+.head{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:900;font-size:22px;letter-spacing:-.8px}.brand span{color:var(--accent)}
+.secure{font-size:12px;color:#666;display:flex;gap:6px;align-items:center}
+main{max-width:980px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:18px}
+.card{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}
+h2{font-size:17px;margin:0 0 16px}h2 small{font-size:12px;color:var(--muted);font-weight:normal}
+label{display:block;font-size:12px;color:#555;margin:0 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:white;color:#222;outline:none}
+input:focus,select:focus{border-color:var(--accent)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wide{grid-column:1/-1}
+.pay-option{display:flex;align-items:center;gap:10px;border:1px solid #e3e3e3;padding:13px;border-radius:9px;margin:9px 0;cursor:pointer}
+.pay-option:has(input:checked){border-color:var(--accent);background:#fff7f9}
+.pay-option input{width:auto;accent-color:var(--accent)}.pay-option b{font-size:14px}.pay-option span{margin-left:auto;font-size:12px;color:#666}
+.product{display:flex;gap:12px;align-items:center}.product-img{width:76px;height:76px;border-radius:9px;background:linear-gradient(135deg,#eee,#d8d8d8);display:grid;place-items:center;font-size:26px;color:#888}
+.product-name{font-weight:bold}.product-sub{font-size:12px;color:#777;margin-top:4px}
+.row{display:flex;justify-content:space-between;gap:12px;margin:11px 0;color:#555}.row strong{color:#222}
+.total{border-top:1px solid var(--line);padding-top:14px;font-size:18px;font-weight:bold}
+button{width:100%;border:0;border-radius:9px;background:var(--accent);color:white;font-weight:bold;font-size:16px;padding:15px;cursor:pointer;margin-top:12px}
+button:hover{filter:brightness(.96)}.note{text-align:center;color:#777;font-size:11px;margin:12px 0 0}
+.tag{font-size:11px;background:#f2f2f2;padding:4px 7px;border-radius:5px;color:#555}
+#message{display:none;margin-top:12px;padding:12px;border-radius:8px;background:#fff2f5;color:#a4002b;font-size:13px}
+footer{text-align:center;color:#888;font-size:12px;padding:20px}
+@media(max-width:720px){main{grid-template-columns:1fr;margin:14px auto}.fields{grid-template-columns:1fr}.wide{grid-column:auto}.card{padding:16px}.summary{order:-1}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand">CERMAM <span>SHOP</span></div><div class="secure">🔒 Ambiente de checkout</div></div></header>
+<main>
+<section>
+  <div class="card">
+    <h2>📍 Endereço de entrega</h2>
+    <div class="fields">
+      <div class="wide"><label for="name">Nome completo</label><input id="name" placeholder="Seu nome completo" autocomplete="name" required></div>
+      <div><label for="cpf">CPF</label><input id="cpf" placeholder="000.000.000-00" inputmode="numeric" required></div>
+      <div><label for="phone">Celular</label><input id="phone" placeholder="(00) 00000-0000" inputmode="tel" required></div>
+      <div class="wide"><label for="cep">CEP</label><input id="cep" placeholder="00000-000" inputmode="numeric" required></div>
+      <div class="wide"><label for="address">Rua / Avenida</label><input id="address" placeholder="Nome da rua" autocomplete="street-address" required></div>
+      <div><label for="number">Número</label><input id="number" placeholder="Nº" required></div>
+      <div><label for="complement">Complemento (opcional)</label><input id="complement" placeholder="Apto, bloco..."></div>
+      <div><label for="city">Cidade</label><input id="city" placeholder="Sua cidade" required></div>
+      <div><label for="state">Estado</label><select id="state" required><option value="">Selecione</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>🚚 Entrega</h2>
+    <label class="pay-option"><input type="radio" name="shipping" checked><b>Entrega padrão</b><span>Prazo a confirmar</span></label>
+    <p class="note" style="text-align:left">O prazo e o valor do frete precisam ser configurados conforme sua operação logística.</p>
+  </div>
+  <div class="card">
+    <h2>💳 Forma de pagamento</h2>
+    <label class="pay-option"><input type="radio" name="payment" value="PIX" checked><b>PIX</b><span>Pagamento instantâneo</span></label>
+    <label class="pay-option"><input type="radio" name="payment" value="Cartão de crédito"><b>Cartão de crédito</b><span>Parcelamento a configurar</span></label>
+    <label class="pay-option"><input type="radio" name="payment" value="Boleto"><b>Boleto bancário</b><span>Compensação bancária</span></label>
+    <div id="message"></div>
+  </div>
+</section>
+<aside class="summary">
+  <div class="card">
+    <h2>Resumo do pedido</h2>
+    <div class="product"><div class="product-img">🛍️</div><div><div class="product-name" id="productName">Seu produto</div><div class="product-sub">Quantidade: 1 · <span class="tag">Editar produto</span></div></div></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+    <div class="row"><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
+    <div class="row"><span>Frete</span><strong id="shipping">A calcular</strong></div>
+    <div class="row total"><span>Total</span><strong id="total">R$ 0,00</strong></div>
+    <button id="orderBtn">Fazer pedido</button>
+    <p class="note">🔐 Seus dados devem ser tratados com segurança.</p>
+  </div>
+  <div class="card" style="font-size:12px;color:#777">Checkout demonstrativo da CERMAM SHOP. Para receber pagamentos reais, conecte um gateway de pagamento e configure frete, produto e políticas da loja.</div>
+</aside>
+</main>
+<footer>© CERMAM SHOP · Atendimento e políticas da loja devem ser adicionados pelo responsável.</footer>
+<script>
+/* Personalize aqui: nome do produto e preço em reais */
+const PRODUCT_NAME = "Seu produto";
+const PRODUCT_PRICE = 0.00;
+const SHIPPING_PRICE = 0.00; // informe frete real ou integre cálculo de frete
+document.getElementById("productName").textContent = PRODUCT_NAME;
+const money = n => n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+document.getElementById("subtotal").textContent = money(PRODUCT_PRICE);
+document.getElementById("shipping").textContent = SHIPPING_PRICE ? money(SHIPPING_PRICE) : "A calcular";
+document.getElementById("total").textContent = money(PRODUCT_PRICE + SHIPPING_PRICE);
+document.getElementById("orderBtn").addEventListener("click",()=>{
+  const required = ["name","cpf","phone","cep","address","number","city","state"];
+  const missing = required.some(id => !document.getElementById(id).value.trim());
+  const msg = document.getElementById("message");
+  msg.style.display="block";
+  if(missing){msg.textContent="Preencha os campos obrigatórios do endereço para continuar.";return;}
+  const payment = document.querySelector('input[name="payment"]:checked').value;
+  msg.textContent="Demonstração: pedido preparado com pagamento por "+payment+". Nenhuma cobrança foi realizada. Configure um gateway para processar pagamentos reais.";
+});
+</script>
+</body>
+</html>
